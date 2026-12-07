@@ -1,41 +1,57 @@
-# Photo Gallery - Celebrare Frontend Intern Assignment
+# Celebrare Frontend Intern Assignment — Photo Gallery
 
-A React + Vite photo gallery that follows the supplied three-page assignment brief. It fetches 30 photos from the Picsum Photos API, filters the already-fetched photos by author name, and stores favourite photo IDs in localStorage using `useReducer`.
+A React photo-gallery assignment that loads a collection of photos from the Picsum Photos API and provides client-side search and favourites management.
 
-## Run locally
+## Features / current scope
 
-Requirements: Node.js and npm.
+Fetches an initial set of 30 photos; displays loading, error and empty states; searches photos by author name; supports adding/removing favourites; persists favourites in browser local storage; lazy-loads gallery images; responsive card layout.
+
+## Technology stack
+
+React, JavaScript, Vite (see package.json), CSS and the Picsum Photos API.
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20 or a version supported by the lockfile
+- npm
+- Git
+- Backend/service credentials for any integrations enabled by the source
+
+### Clone and install
 
 ```bash
+git clone https://github.com/Dev-raj3868/Celebrare-Frontend-Intern-Assignment.git
+cd Celebrare-Frontend-Intern-Assignment
 npm install
+```
+
+### Run locally
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`).
-
-Create a production build with:
+### Build
 
 ```bash
 npm run build
-npm run preview
 ```
 
-## Assignment requirements implemented
+Check the package manifest for the exact scripts and dependency versions. Configure environment values locally or through your hosting provider's secret manager.
 
-1. **Project setup:** React + Vite, with Tailwind CSS as the only styling system. No component library is used.
-2. **API:** `useFetchPhotos` requests `https://picsum.photos/v2/list?limit=30` on mount and exposes `photos`, `loading`, and `error`.
-3. **Responsive grid:** one column on mobile, two on tablet, and four on desktop. Cards show the photo, author, and heart button.
-4. **Search:** filters by author name as the user types. It does not reload the page or make another API request.
-5. **Favourites:** the `favoritesReducer` handles `TOGGLE_FAVORITE`; `useReducer` owns the list and localStorage persists it across refreshes.
-6. **Custom hook:** the Gallery component calls `useFetchPhotos`; it does not fetch data directly.
-7. **Performance hooks:** `useCallback` is used for the search input handler and `useMemo` computes the filtered photo list.
+## Security and maintenance
 
-## Code map
+- Never commit real passwords, API keys, access tokens or production credentials.
+- Validate user input and enforce authentication and authorization on the server.
+- Keep service descriptions, pricing, contact details and external links accurate.
+- For lead and AI features, explain scoring assumptions and verify generated output before acting on it.
 
-- `src/hooks/useFetchPhotos.js` - API request and loading/error state.
-- `src/reducers/favoritesReducer.js` - favourite toggle reducer and localStorage initializer.
-- `src/components/Gallery.jsx` - gallery UI, search, favourites persistence, and photo cards.
-- `src/App.jsx` - app entry component.
-- `src/index.css` and `tailwind.config.js` - Tailwind setup and global styles.
+## License
 
+All rights are reserved. See [LICENSE](./LICENSE) for viewing and evaluation restrictions.
 
+## Author
+
+**Dev Raj** · [GitHub](https://github.com/Dev-raj3868)
